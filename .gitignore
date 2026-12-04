@@ -18,18 +18,19 @@
 data/
 datasets/
 raw_data/
-stock_daily/_parts/
-stock_daily/_adj_parts/
 
 # Local experiments, environments, and credentials.
 artifacts/
 models/
 mlruns/
 .venv/
-/.quant-git/
+/.vscode/
 __pycache__/
 .DS_Store
 .env
 .env.*
 *.key
 *.pem
+
+# Project-local Conda environment
+/.conda-env/

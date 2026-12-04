@@ -1,6 +1,6 @@
 # A 股日线数据说明
 
-> 数据源：tushare pro `daily` 接口。下载脚本：项目根目录 `download_stock_daily.py`。
+> 数据源：tushare pro `daily` 接口。当前仓库未包含数据下载脚本。
 > 生成时间：2026-12-01；行情区间：2020-01-02 ~ 2026-11-30。
 > 按交易日拉取全市场，包含之后退市的股票，避免幸存者偏差。
 > 每个年度文件同时包含 `adj_factor`（Tushare 复权因子）。
@@ -57,32 +57,17 @@ for col in ["open", "high", "low", "close", "pre_close"]:
 - `pct_chg` 已包含除权除息调整，不需要再次复权。
 - 1 分钟数据也可按 `trade_date` 合并日频 `adj_factor` 后使用同一公式。
 
-## 读取与更新
+## 读取
 
 ```python
-import glob
+from data_paths import RAW
 import pandas as pd
 
-df = pd.concat(
-    [pd.read_parquet(p) for p in sorted(glob.glob("data/stock_daily/stock_daily_*.parquet"))],
-    ignore_index=True,
-)
+paths = sorted((RAW / "stock_daily").glob("stock_daily_*.parquet"))
+df = pd.concat((pd.read_parquet(path) for path in paths), ignore_index=True)
 ```
 
-```bash
-# 首次全量或日常增量：已存在的分片会自动跳过
-python download_stock_daily.py --start 20200101
-
-# 回补/增量复权因子，并合并进年度日线文件
-python download_adj_factor.py --start 20200101
-
-# 只合并已有分片
-python download_stock_daily.py --merge-only
-python download_adj_factor.py --merge-only
-
-# 重下指定区间（覆盖分片）
-python download_stock_daily.py --start 20200101 --end 20261130 --force
-```
+年度文件与日分片不能直接拼接，否则会重复计入已有交易日。数据更新流程尚未迁入本仓库。
 
 ## 口径与注意
 

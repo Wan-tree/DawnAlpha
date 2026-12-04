@@ -10,8 +10,22 @@ git clone --recurse-submodules <本仓库地址>
 
 如果已经克隆了仓库，可以运行 `git submodule update --init --recursive` 获取 Qlib 源码。子模块固定在 Qlib v0.9.7 对应的提交。
 
+## Python 环境
+
+本机在项目根目录运行 `conda activate ./.conda-env` 即可使用项目解释器。VS Code 通过 “Python: Select Interpreter” 选择该目录里的 Python，Notebook 在内核选择器中选择同一环境。
+
+在其他电脑上，从包含 Qlib 子模块的项目根目录创建环境：
+
+```bash
+conda env create --prefix ./.conda-env --file environment.yml
+conda activate ./.conda-env
+python scripts/check_data.py
+```
+
+最后一条命令需要先完成本机的数据目录配置。Qlib 从固定版本的子模块安装；源码构建需要系统 C++ 编译器。环境目录只保存在本机。
+
 ## 数据
 
-本地日线文件放在 `stock_daily/stock_daily_YYYY.parquet`；其字段、来源与口径见 [stock_daily/README.md](stock_daily/README.md)。逐日原始分片和复权因子分片也存放在本地。仓库只跟踪说明文档，不跟踪行情、分钟数据及实验产物。
+原始行情通过 `data/raw/` 读取，转换数据与缓存使用 `data/interim/`，模型与回测结果使用 `artifacts/`。新电脑按[数据存储方案](docs/data-storage.md)配置一次，即可在多个 Python 环境中复用。日线字段和口径见[日线数据说明](docs/stock_daily.md)。
 
-当前项目没有提供数据下载脚本、Qlib 数据转换脚本或训练配置。克隆后需要自行准备合法的数据源；安装 Qlib 不会自动生成行情或交易信号。
+当前仓库还没有行情下载、Parquet 转 Qlib、因子或训练脚本。
