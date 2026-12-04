@@ -1,0 +1,35 @@
+# Market data and derived datasets stay local.
+*.parquet
+*.csv
+*.feather
+*.arrow
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.db
+*.duckdb
+*.sqlite
+*.sqlite3
+data/
+datasets/
+raw_data/
+stock_daily/_parts/
+stock_daily/_adj_parts/
+
+# Local experiments, environments, and credentials.
+artifacts/
+models/
+mlruns/
+.venv/
+/.quant-git/
+__pycache__/
+.DS_Store
+.env
+.env.*
+*.key
+*.pem

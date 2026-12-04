@@ -1,0 +1,3 @@
+[submodule "vendor/qlib"]
+	path = vendor/qlib
+	url = https://github.com/microsoft/qlib.git
