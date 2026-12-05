@@ -36,7 +36,7 @@ import pandas as pd
 daily = pd.read_parquet(RAW / "stock_daily" / "stock_daily_2026.parquet")
 ```
 
-使用装有 PyArrow 的研究环境运行 `python scripts/check_data.py`，分别解码一条日线和分钟记录。本机 qlib 环境的 PyArrow 19.0.1 已可读取年度日线。原始日线按年度读取，日分片用于回补，避免两者重复拼接。分钟文件按年份和日期选择。
+使用装有 PyArrow 的研究环境运行 `python scripts/check_data.py`，分别解码一条日线和分钟记录。项目环境 `./.conda-env` 的 PyArrow 19.0.1 已可读取年度日线。原始日线按年度读取，日分片用于回补，避免两者重复拼接。分钟文件按年份和日期选择。
 
 转换程序应写入 QLIB_DATA，生成 calendars、instruments 和 features 后，再调用 `qlib.init(provider_uri=str(QLIB_DATA), region="cn")`。数据转换与模型训练是后续研究步骤。缓存随数据、股票池、区间、复权口径或特征配置变化重新生成；保留实验时一并记录这些参数、代码提交及依赖版本。
 
