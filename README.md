@@ -1,6 +1,6 @@
-# dawnAlpha — A 股早盘多周期分钟级量价选股与行业中性凸优化系统 (v1.0)
+# DawnAlpha — A 股早盘多周期分钟级量价选股与行业中性凸优化系统 (v1.0)
 
-**dawnAlpha**（「晨曦 Alpha」）是面向 A 股 `09:45` 早盘决策时钟（`MorningB_0945`）构建的量化选股与组合优化系统，基于 **Microsoft Qlib** 进行深度扩展，经过 **11.3 年跨牛熊实盘风控回测（2015-01-06 至 2026-04-09，2,735 个交易日，12 折年度滚动）** 与 **四模块受控消融** 验证后提取为 `main` 发布版。
+**DawnAlpha**（「晨曦 Alpha」）是面向 A 股 `09:45` 早盘决策时钟（`MorningB_0945`）构建的量化选股与组合优化系统，基于 **Microsoft Qlib** 进行深度扩展，经过 **11.3 年跨牛熊实盘风控回测（2015-01-06 至 2026-04-09，2,735 个交易日，12 折年度滚动）** 与 **四模块受控消融** 验证后提取为 `main` 发布版。
 
 > **设计原则**：100% 零未来函数（特征截点 `≤ 09:45`、逐折动态特征筛选、跨折多周期标签清空、官方 Point-in-Time 申万一级行业 `start_date ≤ T`）、15:00 收盘价市值对齐、严格 A 股 `T+1` 与因果开盘涨跌停校验；**所有本地行情数据、缓存与权重均不纳入 Git**，路径全部通过环境变量或 CLI 参数配置。
 
@@ -66,8 +66,8 @@ T-1 15:00 日线/分钟基础数据         T 09:30–09:45 早盘实时行情
 ### 1. 克隆仓库与安装环境
 
 ```bash
-git clone --recurse-submodules git@github.com:Wan-tree/dawnAlpha.git
-cd dawnAlpha
+git clone --recurse-submodules git@github.com:Wan-tree/DawnAlpha.git
+cd DawnAlpha
 
 # 方式 A：Conda（推荐，自动编译安装锁定版本 vendor/qlib 与本包）
 conda env create --prefix ./.conda-env --file environment.yml
@@ -160,7 +160,7 @@ SZ000001,15000,0
 ## 仓库目录结构
 
 ```text
-dawnAlpha/ (main)
+DawnAlpha/ (main)
 ├── LICENSE                                # MIT License
 ├── THIRD_PARTY_NOTICES.md                 # Microsoft Qlib (MIT) 及第三方开源许可声明
 ├── README.md                              # 本说明文档

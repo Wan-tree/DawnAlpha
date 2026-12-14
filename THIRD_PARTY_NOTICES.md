@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-`dawnAlpha` builds upon and extends the following open-source projects. Their respective copyright notices and licenses are preserved below.
+`DawnAlpha` builds upon and extends the following open-source projects. Their respective copyright notices and licenses are preserved below.
 
 ---
 

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dawn-alpha"
 version = "1.0.0"
-description = "dawnAlpha: A-Share MorningB_0945 Multi-Horizon Dynamic72 + PIT Shenwan L1 Hybrid Convex QP Quantitative Equity System"
+description = "DawnAlpha: A-Share MorningB_0945 Multi-Horizon Dynamic72 + PIT Shenwan L1 Hybrid Convex QP Quantitative Equity System"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
