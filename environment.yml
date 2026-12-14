@@ -1,15 +1,24 @@
-name: quant-research
+name: quant-flagship
 channels:
   - conda-forge
 dependencies:
   - python=3.11
   - pip
-  - numpy=2.4.6
-  - pandas=2.3.3
-  - pyarrow=19.0.1
-  - lightgbm=4.7.0
-  - scikit-learn=1.9.0
-  - ipykernel=7.3.0
+  - numpy>=1.26
+  - pandas>=2.2
+  - pyarrow>=19.0
+  - scipy>=1.12
+  - lightgbm>=4.3
+  - scikit-learn>=1.4
+  - matplotlib>=3.8
+  - pyyaml>=6.0
+  - pytest>=8.0
+  - ipykernel
   - cython
   - pip:
+      - cvxpy>=1.5
+      - clarabel>=0.7
+      - osqp>=0.6
+      - akshare>=1.14
       - "-e ./vendor/qlib"
+      - "-e ."

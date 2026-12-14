@@ -1,0 +1,153 @@
+# Official Flagship Presets for A-Share MorningB_0945 (09:45 Signal -> 09:46-10:00 VWAP Execution)
+# All presets operate on strictly causal Dynamic72 (42 daily + 2 style + 8 morning-0945 + 20 dynamic Lag-1 minute)
+# and 15:00 close mark-to-market accounting with A-share T+1 & causal pre-open limit-up/down tradability.
+
+default_preset: stage4_indsoft8
+
+presets:
+  stage4_indsoft8:
+    description: "Stage 4 Flagship (Default): Full-Invested Index-Enhancement | CausalCV Multi-Horizon (1d+3d+5d) + PIT Shenwan L1 Hybrid QP (±8% box)"
+    blend_mode: causal_cv
+    prior_weights: [0.50, 0.30, 0.20]
+    use_industry_risk: true
+    ind_dev_cap: 0.08
+    alpha_ind_neutral: false
+    overlay_mode: none
+    cand_top_m: 240
+    w_max: 0.020
+    lambda_risk: 45.0
+    turnover_cap: 0.21
+    board20_cap: 0.45
+    liq_aum_yuan: null
+    liq_part_rate: 0.05
+    alpha_scale_bp: 20.0
+    open_cost: 0.0005
+    close_cost: 0.0015
+    base_risk_degree: 0.95
+    risk_window: 60
+
+  stage4_prior_indsoft8:
+    description: "Zero-Tuning Paper/Live Conservative Variant: Fixed Prior (50/30/20) Multi-Horizon + PIT Shenwan L1 Hybrid QP (±8% box)"
+    blend_mode: prior
+    prior_weights: [0.50, 0.30, 0.20]
+    use_industry_risk: true
+    ind_dev_cap: 0.08
+    alpha_ind_neutral: false
+    overlay_mode: none
+    cand_top_m: 240
+    w_max: 0.020
+    lambda_risk: 45.0
+    turnover_cap: 0.21
+    board20_cap: 0.45
+    liq_aum_yuan: null
+    liq_part_rate: 0.05
+    alpha_scale_bp: 20.0
+    open_cost: 0.0005
+    close_cost: 0.0015
+    base_risk_degree: 0.95
+    risk_window: 60
+
+  stage4_indtight3:
+    description: "Strict Industry-Neutral Index-Enhancement: CausalCV Multi-Horizon + PIT Shenwan L1 Hybrid QP (±3% hard box)"
+    blend_mode: causal_cv
+    prior_weights: [0.50, 0.30, 0.20]
+    use_industry_risk: true
+    ind_dev_cap: 0.03
+    alpha_ind_neutral: false
+    overlay_mode: none
+    cand_top_m: 240
+    w_max: 0.020
+    lambda_risk: 45.0
+    turnover_cap: 0.21
+    board20_cap: 0.45
+    liq_aum_yuan: null
+    liq_part_rate: 0.05
+    alpha_scale_bp: 20.0
+    open_cost: 0.0005
+    close_cost: 0.0015
+    base_risk_degree: 0.95
+    risk_window: 60
+
+  stage4_cap100m:
+    description: "Institutional 100M RMB Capacity-Constrained Variant: CausalCV + PIT Shenwan ±8% + 5% Causal Morning Liquidity Cap"
+    blend_mode: causal_cv
+    prior_weights: [0.50, 0.30, 0.20]
+    use_industry_risk: true
+    ind_dev_cap: 0.08
+    alpha_ind_neutral: false
+    overlay_mode: none
+    cand_top_m: 300
+    w_max: 0.015
+    lambda_risk: 35.0
+    turnover_cap: 0.21
+    board20_cap: 0.45
+    liq_aum_yuan: 100000000.0
+    liq_part_rate: 0.05
+    alpha_scale_bp: 20.0
+    open_cost: 0.0005
+    close_cost: 0.0015
+    base_risk_degree: 0.95
+    risk_window: 60
+
+  stage5_voltarget18:
+    description: "Stage 5 Absolute-Return Defensive Flagship: Stage 4 IndSoft8 + Strictly Causal 18% Annualized Vol-Targeting Overlay"
+    blend_mode: causal_cv
+    prior_weights: [0.50, 0.30, 0.20]
+    use_industry_risk: true
+    ind_dev_cap: 0.08
+    alpha_ind_neutral: false
+    overlay_mode: vol18
+    cand_top_m: 240
+    w_max: 0.020
+    lambda_risk: 45.0
+    turnover_cap: 0.21
+    board20_cap: 0.45
+    liq_aum_yuan: null
+    liq_part_rate: 0.05
+    alpha_scale_bp: 20.0
+    open_cost: 0.0005
+    close_cost: 0.0015
+    base_risk_degree: 0.95
+    risk_window: 60
+
+  stage5_voltarget22:
+    description: "Stage 5 Balanced Absolute-Return Flagship: Stage 4 IndSoft8 + Strictly Causal 22% Annualized Vol-Targeting Overlay"
+    blend_mode: causal_cv
+    prior_weights: [0.50, 0.30, 0.20]
+    use_industry_risk: true
+    ind_dev_cap: 0.08
+    alpha_ind_neutral: false
+    overlay_mode: vol22
+    cand_top_m: 240
+    w_max: 0.020
+    lambda_risk: 45.0
+    turnover_cap: 0.21
+    board20_cap: 0.45
+    liq_aum_yuan: null
+    liq_part_rate: 0.05
+    alpha_scale_bp: 20.0
+    open_cost: 0.0005
+    close_cost: 0.0015
+    base_risk_degree: 0.95
+    risk_window: 60
+
+  stage3_stat_qp:
+    description: "Stage 3 Statistical-Risk Control (No Industry Constraint): CausalCV Multi-Horizon + K=10 Statistical Active Risk QP"
+    blend_mode: causal_cv
+    prior_weights: [0.50, 0.30, 0.20]
+    use_industry_risk: false
+    ind_dev_cap: null
+    alpha_ind_neutral: false
+    overlay_mode: none
+    cand_top_m: 240
+    w_max: 0.020
+    lambda_risk: 45.0
+    turnover_cap: 0.21
+    board20_cap: 0.45
+    liq_aum_yuan: null
+    liq_part_rate: 0.05
+    alpha_scale_bp: 20.0
+    open_cost: 0.0005
+    close_cost: 0.0015
+    base_risk_degree: 0.95
+    risk_window: 60

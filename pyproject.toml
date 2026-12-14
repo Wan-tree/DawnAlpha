@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-flagship"
+version = "1.0.0"
+description = "A-Share MorningB_0945 Multi-Horizon Dynamic72 + PIT Shenwan L1 Hybrid Convex QP Quantitative Equity Release"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=17.0",
+    "scipy>=1.12",
+    "scikit-learn>=1.4",
+    "lightgbm>=4.3",
+    "cvxpy>=1.5",
+    "clarabel>=0.7",
+    "osqp>=0.6",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "akshare>=1.14",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+quant-flagship = "quant_flagship.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
