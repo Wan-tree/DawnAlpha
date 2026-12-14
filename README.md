@@ -1,6 +1,6 @@
-# QUANT Flagship — A 股多周期分钟级量价选股与行业中性凸优化系统 (v1.0)
+# dawnAlpha — A 股早盘多周期分钟级量价选股与行业中性凸优化系统 (v1.0)
 
-本仓库 `main` 分支为经过 **11.3 年跨牛熊实盘风控回测（2015-01-06 至 2026-04-09，2,735 个交易日，12 折年度滚动）** 与 **四模块受控消融** 验证后提取的 **旗舰版发布代码（`MorningB_0945`）**。
+**dawnAlpha**（「晨曦 Alpha」）是面向 A 股 `09:45` 早盘决策时钟（`MorningB_0945`）构建的量化选股与组合优化系统，基于 **Microsoft Qlib** 进行深度扩展，经过 **11.3 年跨牛熊实盘风控回测（2015-01-06 至 2026-04-09，2,735 个交易日，12 折年度滚动）** 与 **四模块受控消融** 验证后提取为 `main` 发布版。
 
 > **设计原则**：100% 零未来函数（特征截点 `≤ 09:45`、逐折动态特征筛选、跨折多周期标签清空、官方 Point-in-Time 申万一级行业 `start_date ≤ T`）、15:00 收盘价市值对齐、严格 A 股 `T+1` 与因果开盘涨跌停校验；**所有本地行情数据、缓存与权重均不纳入 Git**，路径全部通过环境变量或 CLI 参数配置。
 
@@ -66,8 +66,8 @@ T-1 15:00 日线/分钟基础数据         T 09:30–09:45 早盘实时行情
 ### 1. 克隆仓库与安装环境
 
 ```bash
-git clone --recurse-submodules git@github.com:Wan-tree/QUANT.git
-cd QUANT
+git clone --recurse-submodules git@github.com:Wan-tree/dawnAlpha.git
+cd dawnAlpha
 
 # 方式 A：Conda（推荐，自动编译安装锁定版本 vendor/qlib 与本包）
 conda env create --prefix ./.conda-env --file environment.yml
@@ -160,7 +160,9 @@ SZ000001,15000,0
 ## 仓库目录结构
 
 ```text
-QUANT/ (main)
+dawnAlpha/ (main)
+├── LICENSE                                # MIT License
+├── THIRD_PARTY_NOTICES.md                 # Microsoft Qlib (MIT) 及第三方开源许可声明
 ├── README.md                              # 本说明文档
 ├── pyproject.toml                         # 包元数据与 `quant-flagship` CLI 入口
 ├── environment.yml / requirements.txt     # Conda 与 Pip 完整依赖清单
@@ -198,3 +200,13 @@ QUANT/ (main)
 ```bash
 pytest -v
 ```
+
+---
+
+## 许可证与开源致谢 (License & Acknowledgements)
+
+- **项目许可证**：本项目源代码采用 **[MIT License](LICENSE)** 开源发布。
+- **上游框架与衍生声明**：本项目基于 **[Microsoft Qlib](https://github.com/microsoft/qlib)**（MIT License，`Copyright (c) Microsoft Corporation`）构建；其中 `src/quant_flagship/models/double_ensemble.py` 继承并零拷贝加速了 Qlib 的 `DEnsembleModel`，完整第三方许可与版权声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- **核心算法参考**：
+  - Chuheng Zhang, Yuanqi Li, Xi Chen, Yifei Jin, Pingzhong Tang, Jian Li. *"DoubleEnsemble: A New Ensemble Method Based on Sample Reweighting and Feature Selection for Financial Data Analysis"*, **IEEE ICDM 2020**.
+- **感谢以下优秀开源项目**：[Microsoft Qlib](https://github.com/microsoft/qlib)、[LightGBM](https://github.com/microsoft/LightGBM)、[CVXPY](https://github.com/cvxpy/cvxpy)、[Clarabel](https://github.com/oxfordcontrol/Clarabel.rs)、[AkShare](https://github.com/akfamily/akshare)。

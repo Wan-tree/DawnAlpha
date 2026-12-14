@@ -1,5 +1,10 @@
-"""Zero-copy mathematically equivalent acceleration of Qlib's DEnsembleModel (GBM base),
+"""Zero-copy mathematically equivalent acceleration of Microsoft Qlib's DEnsembleModel (GBM base),
 plus portable model-bundle serialization for live 09:45 inference.
+
+Attribution:
+  Subclasses and optimizes `qlib.contrib.model.double_ensemble.DEnsembleModel` from Microsoft Qlib
+  (https://github.com/microsoft/qlib), licensed under the MIT License
+  (Copyright (c) Microsoft Corporation). See THIRD_PARTY_NOTICES.md for the full license text.
 """
 from dataclasses import dataclass
 import json

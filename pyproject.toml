@@ -3,10 +3,11 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "quant-flagship"
+name = "dawn-alpha"
 version = "1.0.0"
-description = "A-Share MorningB_0945 Multi-Horizon Dynamic72 + PIT Shenwan L1 Hybrid Convex QP Quantitative Equity Release"
+description = "dawnAlpha: A-Share MorningB_0945 Multi-Horizon Dynamic72 + PIT Shenwan L1 Hybrid Convex QP Quantitative Equity System"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
@@ -29,6 +30,7 @@ dev = [
 ]
 
 [project.scripts]
+dawn-alpha = "quant_flagship.cli:main"
 quant-flagship = "quant_flagship.cli:main"
 
 [tool.setuptools.packages.find]
